@@ -1,0 +1,161 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grand Line Exchange 📈</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #0b1d3a, #000);
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px;
+      background: #111;
+      border-bottom: 3px solid gold;
+    }
+
+    header h1 {
+      margin: 0;
+      color: gold;
+      font-size: 2.5em;
+    }
+
+    header p {
+      color: #ccc;
+    }
+
+    .market {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .stock {
+      background: #1a1a1a;
+      border: 2px solid #333;
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.2s, border 0.2s;
+    }
+
+    .stock:hover {
+      transform: scale(1.05);
+      border-color: gold;
+    }
+
+    .stock h2 {
+      margin-top: 0;
+      color: gold;
+    }
+
+    .price {
+      font-size: 1.4em;
+      margin: 10px 0;
+    }
+
+    .up {
+      color: #00ff88;
+    }
+
+    .down {
+      color: #ff5555;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: gold;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ffcc00;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      color: #aaa;
+      background: #111;
+      border-top: 2px solid #333;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Grand Line Exchange</h1>
+    <p>Where pirates trade instead of fight ☠️📈</p>
+  </header>
+
+  <section class="market">
+    <div class="stock">
+      <h2>LuffyCoin (LUFF)</h2>
+      <p>Rubber-powered growth. Extremely volatile.</p>
+      <div class="price up">$1,230 ▲</div>
+      <button>Buy</button>
+    </div>
+
+    <div class="stock">
+      <h2>Zoro Industries (ZORO)</h2>
+      <p>Strong fundamentals. Direction unclear.</p>
+      <div class="price down">$890 ▼</div>
+      <button>Buy</button>
+    </div>
+
+    <div class="stock">
+      <h2>Nami Holdings (NAMI)</h2>
+      <p>Navigation, weather tech, and money.</p>
+      <div class="price up">$2,450 ▲</div>
+      <button>Buy</button>
+    </div>
+
+    <div class="stock">
+      <h2>Sanji Corp (SANJ)</h2>
+      <p>Food, biotech, and simp-based R&D.</p>
+      <div class="price up">$1,780 ▲</div>
+      <button>Buy</button>
+    </div>
+
+    <div class="stock">
+      <h2>Buggy Global (BUGG)</h2>
+      <p>Overvalued but somehow still rising.</p>
+      <div class="price up">$9,999 ▲</div>
+      <button>Buy</button>
+    </div>
+  </section>
+
+  <footer>
+    ⚠️ Not financial advice. Invest at your own risk in the Grand Line.
+  </footer>
+
+  <script>
+    // Fake price movement for fun
+    const prices = document.querySelectorAll(".price");
+
+    setInterval(() => {
+      prices.forEach(price => {
+        const change = (Math.random() * 200 - 100).toFixed(0);
+        let value = parseInt(price.textContent.replace(/[^0-9]/g, ""));
+        value += parseInt(change);
+
+        if (change >= 0) {
+          price.className = "price up";
+          price.textContent = `$${value} ▲`;
+        } else {
+          price.className = "price down";
+          price.textContent = `$${value} ▼`;
+        }
+      });
+    }, 3000);
+  </script>
